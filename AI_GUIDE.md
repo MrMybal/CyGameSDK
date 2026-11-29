@@ -20,8 +20,10 @@ Current baseline: active 0.32.0, 177 business operations / 364 full tools includ
 10 service operations; compact discovery exposes five tools. Read [CompletionMilestones](app/Docs/CompletionMilestones.md) and
 [Native3DAssets](app/Docs/Native3DAssets.md) for current implementations and bounds.
 The 0.16.1 UI audit remains historical evidence for the charcoal palette/docking.
-The preserved 0.19 candidate binary is historical; its import source was selectively
-adopted, rebuilt and tested in 0.20.0. Do not mix historical catalogues/executables.
+The 0.19 import source was selectively adopted, rebuilt and tested in 0.20.0.
+Obsolete local candidates/build backups were removed at the user's request on
+2026-11-28. The active build/output and retained dependencies are recorded in
+runtime/active-release.json. Do not mix historical catalogues/executables.
 
 Read [CyUI migration](app/Docs/CyUIMigration.md) before changing native views or
 build dependencies. It records the pinned modules, ownership, gesture adapters and

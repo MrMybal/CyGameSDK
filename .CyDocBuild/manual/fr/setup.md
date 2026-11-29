@@ -4,7 +4,7 @@ title: Compiler et lancer sous Windows.
 description: Compiler et lancer sous Windows
 section: Premiers pas
 order: 1
-sourceRevision: 5
+sourceRevision: 6
 ---
 
 La préversion Windows 0.32.0 inclut les profils Free. Extrayez le dossier, lancez
@@ -43,6 +43,8 @@ Installez Visual Studio 2022 avec Développement Desktop en C++, le SDK Windows,
 - setup_mcp.ps1 installe uniquement les dépendances Python des calculs bornés. CyMCPSDK est compilé depuis ses sources C++ ; aucune ancienne wheel de runtime n’est requise.
 
 - L’hôte nécessite le runtime Microsoft C++. Assistant, CLI et MCP sont natifs. Les jobs d’import, de shaders et de compilation utilisent le Python privé configuré.
+
+- La compilation nécessite les fichiers de développement libcurl pour MSVC x64. Le verrou sélectionne CyUI 1.3.0 et CyMCPSDK 0.7.5 ; utilisez -CurlRoot C:\deps\curl si CMake ne trouve pas curl. La version statique Schannel vérifiée ne nécessite aucune DLL curl. Une autre distribution curl peut nécessiter des DLL et notices supplémentaires.
 
 ## Pour aller plus loin {#next}
 

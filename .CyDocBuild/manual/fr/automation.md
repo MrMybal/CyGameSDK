@@ -4,13 +4,13 @@ title: Assistant, CLI et MCP
 description: Utiliser l’assistant intégré et le registre natif d’automatisation.
 section: Prise en main
 order: 3
-revision: 4
-sourceRevision: 4
+revision: 5
+sourceRevision: 5
 ---
 
 ## Utiliser ce guide {#getting-started}
 
-CyMCPSDK 0.7.1 fournit l’assistant natif, le registre d’opérations et les transports MCP.
+CyMCPSDK 0.7.5 fournit l’assistant natif, le registre d’opérations et les transports MCP.
 L’éditeur conserve ses validations réelles, ses documents persistants et son Undo.
 Découvrez une commande et consultez son schéma avant de l’exécuter.
 
@@ -93,6 +93,18 @@ jeton en contiennent un. Désactiver/fermer l’endpoint retire ce fichier.
 .\CyGameCLI.exe --root C:\Editors\MyGame serve --port 8766
 .\CyGameCLI.exe --root C:\Editors\MyGame --connect http://127.0.0.1:8766/v1 invoke scene_list
 ~~~
+
+
+## Découverte locale {#discovery}
+
+Lorsque le MCP local est actif, l’éditeur et le CLI publient des métadonnées à
+http://127.0.0.1:PORT/.well-known/cymcp. Elles indiquent CyGameSDK, la version du serveur MCP (0.7.5),
+le chemin /mcp et si le profil actif exige un jeton. Elles ne contiennent ni jeton
+ni catalogue d’outils, même en Protégé. CyMCPHub peut découvrir le serveur et
+indiquer l’authentification requise ; le scan des ports reste géré par le Hub.
+Désactiver le MCP local retire aussi l’annonce. Un profil en attente ne change
+pas le serveur actif avant le redémarrage. L’endpoint JSON /v1 conserve sa
+politique d’accès existante.
 
 ## Contexte, ressources et confidentialité {#optimizations}
 

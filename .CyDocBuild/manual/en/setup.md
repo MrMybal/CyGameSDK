@@ -4,7 +4,7 @@ title: Build and launch on Windows.
 description: Build and launch on Windows
 section: Getting started
 order: 1
-revision: 5
+revision: 6
 ---
 
 The 0.32.0 Windows preview includes the Free access profiles. Extract the folder,
@@ -43,6 +43,9 @@ Install Visual Studio 2022 with Desktop development with C++, the Windows SDK, G
 - setup_mcp.ps1 installs only the bounded Python compute-worker dependencies. CyMCPSDK is compiled from C++ sources; no previous runtime wheel is required.
 
 - The host needs the Microsoft C++ runtime. Native CLI/MCP and chat do not require Python. Import, shader, build and 3D compute jobs use the configured Python workers.
+
+
+- Source builds require libcurl development files for MSVC x64. The dependency lock selects CyUI 1.3.0 and CyMCPSDK 0.7.5; use -CurlRoot C:\deps\curl when CMake cannot find curl. The verified static Schannel build needs no curl DLL. A different curl distribution may require additional DLLs and notices.
 
 ## Continue reading {#next}
 

@@ -27,7 +27,7 @@ les formats, le rendu et la chaîne d’outils du jeu choisi.
 
 > **PRÉVERSION DE DÉVELOPPEMENT · 0.32.0**
 >
-> CyMCPSDK 0.7.1 · Accès Free par défaut · Préversion Windows x64.
+> CyMCPSDK 0.7.5 · Accès Free par défaut · Préversion Windows x64.
 >
 > Outils expérimentaux avec un adaptateur Sandbox. Les fonctionnalités suivent des
 > limites documentées ; la compatibilité d’un jeu nécessite un adaptateur vérifié.
@@ -154,7 +154,7 @@ accompagné de son dossier `DocData/` complet. La lecture ne nécessite ni Node.
 - Les [révisions exactes de CyUI, CyMCPSDK et CyDoc](app/dependencies.lock.json), récupérées
   depuis leurs dépôts source. Une compilation hors ligne nécessite les dépendances
   et chaînes d’outils entièrement en cache, pas seulement un dossier de sources.
-- CyMCPSDK 0.7.1 est compilé depuis ses sources C++ verrouillées. Python 3.11+
+- CyMCPSDK 0.7.5 est compilé depuis ses sources C++ verrouillées. Python 3.11+
   sert uniquement aux calculs d’import, shaders, packaging et traitement 3D.
 
 ### Récupérer les sources
@@ -239,7 +239,7 @@ Les bibliothèques tierces gardent leurs propres conditions.
 
 | Bibliothèque · sources | Licence · texte | Utilisation / périmètre |
 | --- | --- | --- |
-| [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT et notices des composants](app/LICENCES/CyUI-MIT.txt) · [notices intégrées](app/LICENCES/CyUI-THIRD-PARTY-NOTICES.md) | Modules natifs sélectionnés ; révision exacte dans le verrou des dépendances. |
+| [CyUI 1.3.0](https://github.com/MrMybal/CyUI) | [MIT et notices des composants](app/LICENCES/CyUI-MIT.txt) · [notices intégrées](app/LICENCES/CyUI-THIRD-PARTY-NOTICES.md) | Modules natifs sélectionnés ; révision exacte dans le verrou des dépendances. |
 | [Dear ImGui, version CyUI verrouillée](https://github.com/ocornut/imgui) | [MIT](app/LICENCES/Dear-ImGui-MIT.txt) | Ancrage et rendu des widgets natifs ; une instance commune. |
 | [stb intégré](https://github.com/nothings/stb) | [Option MIT](app/LICENCES/Dear-ImGui-stb-MIT.txt) | Utilitaires de polices/texte fournis avec ImGui. |
 | [TextEditor](https://github.com/goossens/ImGuiColorTextEdit) | [MIT](app/LICENCES/TextEditor-MIT.txt) | Moteur de texte natif optionnel via le module CyUI CodeEditor sélectionné. |
@@ -247,7 +247,7 @@ Les bibliothèques tierces gardent leurs propres conditions.
 | [ImGuizmo](https://github.com/CedricGuillemet/ImGuizmo) | [MIT](app/LICENCES/ImGuizmo-MIT.txt) | Gizmos de transformation du viewport ; sources verrouillées. |
 | [nlohmann/json 3.11.3](https://github.com/nlohmann/json) | [MIT](app/LICENCES/nlohmann-json-MIT.txt) | JSON des documents et opérations natifs. |
 | [Lexilla, Scintilla et données SciTE](https://github.com/ScintillaOrg/lexilla) | [Notice permissive](app/LICENCES/Lexilla.txt) · [Scintilla](app/LICENCES/Scintilla.txt) · [SciTE](app/LICENCES/SciTE-Properties.txt) | Moteurs syntaxiques, en-têtes d’interface et propriétés via Code/Diff ; aucune interface d’éditeur Scintilla. |
-| [CyMCPSDK 0.7.1](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/LICENCES/CyMCPSDK-MIT.txt) | Registre natif, CLI/MCP, fournisseurs et ChatUI ; révision exacte verrouillée. |
+| [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/LICENCES/CyMCPSDK-MIT.txt) | Registre natif, CLI/MCP, fournisseurs et ChatUI ; révision exacte verrouillée. |
 | [MD4C](https://github.com/mity/md4c) | [MIT](app/LICENCES/MD4C-MIT.txt) | Markdown via CyUI DocumentViews / ChatUI. |
 | Dépendances SDK | [Notices](app/LICENCES/CyMCPSDK-THIRD-PARTY-NOTICES.md) · [nlohmann/json 3.12](app/LICENCES/CyMCPSDK-nlohmann-3.12-MIT.txt) · [cpp-httplib](app/LICENCES/cpp-httplib-MIT.txt) · [PicoSHA2](app/LICENCES/PicoSHA2-MIT.txt) | JSON, transports et utilitaires du SDK, distincts du JSON hôte. |
 | [CPython et paquets Python](https://github.com/python/cpython) | [Conditions Python](app/LICENCES/Python.txt) · [licences/notices des paquets](app/licenses-python.json) | Environnement de calcul facultatif ; chaque paquet conserve sa licence. |
@@ -285,3 +285,9 @@ de licence livrés avec la documentation générée et les paquets d’outils.
 - [Intégration CyUI](app/Docs/CyUIMigration.md) · [Rédaction/compilation CyDoc](app/Docs/CyDocIntegration.md) — modules d’interface et maintenance de l’aide locale.
 
 </details>
+
+Mise à jour locale des sources : CyUI **1.3.0** (`1e9ed1f`) et CyMCPSDK **0.7.5**
+(`35d2d4f`). La compilation HTTP(S) nécessite libcurl pour MSVC x64 ; transmettez
+`-CurlRoot C:\deps\curl` si nécessaire. L’éditeur et le CLI annoncent le MCP via
+`/.well-known/cymcp`, consultable sans jeton. Protégé conserve l’authentification
+sur `/mcp` et `/v1`. Voir le [contrat d’intégration](app/Docs/CyMCPSDKIntegration.md#local-discovery).

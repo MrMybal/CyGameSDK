@@ -1,9 +1,9 @@
 # CyUI integration — native 0.32
 
 CyGameSDK pins CyUI's current modular implementation at
-`6ef01cfcdb197f3a89d64618ce5ef8818c704728`. Upstream still declares version
-1.2.0; the exact commit in `app/dependencies.lock.json` identifies these newer
-editor APIs. CyDoc and CyMCPSDK have independent exact locks. DocumentViews supplies the
+`1e9ed1f5fb6981fb54644184766c44a3cb93691e`. This is upstream version
+1.3.0 (`CYUI_VERSION_NUM == 10300`); `CyUIVersion.h` checks the actual public
+header when compiling the editor bridge and UI adapter contracts. CyDoc and CyMCPSDK have independent exact locks. DocumentViews supplies the
 shared ChatUI transcript; no local conversation renderer is copied.
 
 This application owns documents, engine/game adapters, validation, resource access,
@@ -191,3 +191,15 @@ remain unimplemented. Actual run results and captures belong in private reports.
 Retain the original application MIT license, CyUI and third-party notices,
 TextEditor MIT, and JetBrains Mono's SIL OFL 1.1. Bundled code fonts require no
 system installation. CyMCPSDK and Python compute package notices remain independent.
+
+## CyUI 1.3.0 dependency update
+
+The existing selective CMake integration and all fourteen requested modules remain.
+The host's CodeEditor bridge checks `CYUI_VERSION` and `CYUI_VERSION_NUM` from
+CyUI's public header. No shared checkout or engine/domain model is modified.
+Use a private clean checkout when the sibling working tree has local edits.
+
+The 1.3 release adds paged code editing, HexView, image comparison and custom
+Inspector fields. These are candidates for separate large-file/texture/property
+work; this dependency update does not enable additional modules. The generic node
+clipboard still cannot replace the host's typed semantic graph clipboard.

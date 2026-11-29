@@ -25,7 +25,7 @@ class NativeAutomation(unittest.TestCase):
                     self.assertEqual(p.returncode,code,p.stderr.decode("utf8",errors="replace"))
                     if code:self.assertTrue(p.stderr);return json.loads(p.stderr)
                     self.assertFalse(p.stderr,p.stderr);return json.loads(p.stdout)
-                self.assertEqual(cli("diagnose")["sdkVersion"],"0.7.1")
+                self.assertEqual(cli("diagnose")["sdkVersion"],"0.7.5")
                 self.assertTrue(cli("describe-operation","property_set")["inputSchema"]["properties"])
                 args=root/"args.json";args.write_text(json.dumps({"entityId":"hero","propertyId":"name","value":"CLI épreuve"}),encoding="utf8")
                 denied=cli("invoke","property_set","--params-file",str(args),code=3);self.assertIn(denied["error"]["code"],("PermissionDenied","AccessDenied"))

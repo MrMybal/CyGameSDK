@@ -1,4 +1,5 @@
 #include "UiPropertyAdapter.h"
+#include "CyUIVersion.h"
 #include <cyui/modules/DataView.h>
 #include <iostream>
 using namespace cygame;
@@ -12,6 +13,7 @@ void checkRoundTrip(const Json& schema,const Json& value){
 }
 int main(){
     try{
+        std::cout<<"CyUI "<<CYUI_VERSION<<" ("<<CYUI_VERSION_NUM<<")\n";
         const Json integer={{"type","integer"},{"minimum",INT64_MIN},{"maximum",INT64_MAX}};
         checkRoundTrip(integer,Json(int64_t(9007199254740993LL)));
         checkRoundTrip({{"type","array"},{"items",integer},{"x-editor-container","array.int"}},Json::array({int64_t(9007199254740993LL),-7}));

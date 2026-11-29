@@ -27,7 +27,7 @@ game you want to support.
 
 > **DEVELOPMENT PREVIEW · 0.32.0**
 >
-> CyMCPSDK 0.7.1 · Free access by default · Windows x64 preview.
+> CyMCPSDK 0.7.5 · Free access by default · Windows x64 preview.
 >
 > Experimental tooling with a Sandbox adapter. Features follow documented limits;
 > game compatibility requires a verified adapter. Read the
@@ -150,7 +150,8 @@ complete `DocData/` folder beside it. Reading requires no Node.js or Internet ac
 - The exact [CyUI, CyMCPSDK and CyDoc revisions](app/dependencies.lock.json). The build obtains
   them from their source repositories. Offline builds need complete cached toolchains
   and dependencies, not just a source folder.
-- CyMCPSDK 0.7.1 is compiled from its locked local C++ sources. Python 3.11+ is
+- MSVC x64 libcurl development files for CyMCPSDK HTTP(S); pass `-CurlRoot C:\deps\curl` if needed.
+- CyMCPSDK 0.7.5 is compiled from its locked local C++ sources. Python 3.11+ is
   needed only for import, shader, packaging and 3D compute workers.
 
 ### Get the source
@@ -234,7 +235,7 @@ keep their own terms.
 
 | Library · source | License · terms | Use / scope |
 | --- | --- | --- |
-| [CyUI 1.2.0](https://github.com/MrMybal/CyUI) | [MIT and component notices](app/LICENCES/CyUI-MIT.txt) · [bundled notices](app/LICENCES/CyUI-THIRD-PARTY-NOTICES.md) | Selected native UI modules; exact revision in the dependency lock. |
+| [CyUI 1.3.0](https://github.com/MrMybal/CyUI) | [MIT and component notices](app/LICENCES/CyUI-MIT.txt) · [bundled notices](app/LICENCES/CyUI-THIRD-PARTY-NOTICES.md) | Selected native UI modules; exact revision in the dependency lock. |
 | [Dear ImGui, pinned CyUI snapshot](https://github.com/ocornut/imgui) | [MIT](app/LICENCES/Dear-ImGui-MIT.txt) | Docking and native widget rendering; one shared instance. |
 | [Bundled stb](https://github.com/nothings/stb) | [MIT option](app/LICENCES/Dear-ImGui-stb-MIT.txt) | Font/text helpers included with ImGui. |
 | [TextEditor](https://github.com/goossens/ImGuiColorTextEdit) | [MIT](app/LICENCES/TextEditor-MIT.txt) | Optional native text backend through the selected CyUI CodeEditor module. |
@@ -242,7 +243,7 @@ keep their own terms.
 | [ImGuizmo](https://github.com/CedricGuillemet/ImGuizmo) | [MIT](app/LICENCES/ImGuizmo-MIT.txt) | Viewport transform gizmos; pinned source snapshot. |
 | [nlohmann/json 3.11.3](https://github.com/nlohmann/json) | [MIT](app/LICENCES/nlohmann-json-MIT.txt) | Native document and operation JSON. |
 | [Lexilla, Scintilla and SciTE data](https://github.com/ScintillaOrg/lexilla) | [Permissive notice](app/LICENCES/Lexilla.txt) · [Scintilla](app/LICENCES/Scintilla.txt) · [SciTE](app/LICENCES/SciTE-Properties.txt) | Syntax engines, interface headers and properties through Code/Diff; no Scintilla editor UI. |
-| [CyMCPSDK 0.7.1](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/LICENCES/CyMCPSDK-MIT.txt) | Native registry, CLI/MCP, providers and ChatUI; exact lock. |
+| [CyMCPSDK 0.7.5](https://github.com/MrMybal/CyMCPSDK) | [MIT](app/LICENCES/CyMCPSDK-MIT.txt) | Native registry, CLI/MCP, providers and ChatUI; exact lock. |
 | [MD4C](https://github.com/mity/md4c) | [MIT](app/LICENCES/MD4C-MIT.txt) | Markdown parsing through CyUI DocumentViews / ChatUI. |
 | SDK dependencies | [Bundled notices](app/LICENCES/CyMCPSDK-THIRD-PARTY-NOTICES.md) · [nlohmann/json 3.12](app/LICENCES/CyMCPSDK-nlohmann-3.12-MIT.txt) · [cpp-httplib](app/LICENCES/cpp-httplib-MIT.txt) · [PicoSHA2](app/LICENCES/PicoSHA2-MIT.txt) | SDK JSON and transport/utility code; separate from host JSON. |
 | [CPython and Python packages](https://github.com/python/cpython) | [Python terms](app/LICENCES/Python.txt) · [package licenses/notices](app/licenses-python.json) | Optional compute-worker environment; packages retain their listed licenses. |
@@ -280,3 +281,8 @@ files distributed with generated documentation and toolchain packages.
 - [CyUI integration](app/Docs/CyUIMigration.md) · [CyDoc authoring/build](app/Docs/CyDocIntegration.md) — presentation modules and local help maintenance.
 
 </details>
+
+Local source update: CyUI **1.3.0** (`1e9ed1f`) and CyMCPSDK **0.7.5** (`35d2d4f`).
+The editor and CLI publish token-free discovery metadata at `/.well-known/cymcp`;
+Protected still requires a token for `/mcp` and `/v1`. See the
+[integration contract](app/Docs/CyMCPSDKIntegration.md#local-discovery).

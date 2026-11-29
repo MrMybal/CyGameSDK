@@ -30,7 +30,7 @@ def main(factory,argv):
                 value=next((x for x in manifest["operations"] if x["id"]==a.operation),None)
                 if value is None:raise CyToolError("UnknownOperation","Unknown operation")
             elif a.command in ("list-backends","list-models"):value=[]
-            elif a.command=="diagnose":value={"sdk":"CyMCPSDK","sdkVersion":"0.7.1","legacyRuntimeInstalled":False,"nativeEditorAvailable":(root/"data/ipc/editor.json").exists()}
+            elif a.command=="diagnose":value={"sdk":"CyMCPSDK","sdkVersion":"0.7.5","legacyRuntimeInstalled":False,"nativeEditorAvailable":(root/"data/ipc/editor.json").exists()}
             else:value={"operation":a.operation,"canRun":allow and (root/"data/ipc/editor.json").exists(),"validation":"The actual invocation validates live state; no automatic retries."}
             print_json(value);return 0
         if a.command=="create-client":print_json(runtime.create_client(a.name,permissions=a.permission));return 0

@@ -1,6 +1,7 @@
 param(
     [string]$CyUIRoot = '',
     [string]$CyMCPSDKRoot = '',
+    [string]$CurlRoot = '',
     [string]$BuildDirectory = (Join-Path $PSScriptRoot '..\runtime\build\modular'),
     [string]$Configuration = 'Release',
     [string]$OutputDirectory = (Join-Path $PSScriptRoot '..')
@@ -20,6 +21,7 @@ if ($CyUIRoot) { $arguments += "-DCYUI_ROOT=$((Resolve-Path -LiteralPath $CyUIRo
 else { $arguments += "-DCYUI_ROOT=" } # Refresh the locked FetchContent checkout instead of reusing an obsolete override.
 if ($CyMCPSDKRoot) { $arguments += "-DCYMCP_ROOT=$((Resolve-Path -LiteralPath $CyMCPSDKRoot).Path)" }
 else { $arguments += "-DCYMCP_ROOT=" }
+if ($CurlRoot) { $arguments += "-DCURL_ROOT=$((Resolve-Path -LiteralPath $CurlRoot).Path)" }
 & $cmake @arguments
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 & $cmake --build $BuildDirectory --config $Configuration --parallel 4

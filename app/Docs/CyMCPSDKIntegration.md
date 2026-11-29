@@ -1,8 +1,8 @@
 # CyMCPSDK integration
 
-CyGameSDK 0.32 replaces the previous automation runtime with **CyMCPSDK 0.7.1**,
-built from local source revision **34d4bcae126bc83d1a2925b5047dac36e3d09d92**.
-The lock also pins CyUI to **6ef01cfcdb197f3a89d64618ce5ef8818c704728**, required
+CyGameSDK 0.32 uses **CyMCPSDK 0.7.5**,
+built from local source revision **35d2d4fd85982d3d0ba278594e85fa37f325b4f2**.
+The lock also pins CyUI to **1e9ed1f5fb6981fb54644184766c44a3cb93691e**, required
 by ChatUI's Markdown contract. The native host remains Windows x64 / DX11.
 
 ## Ownership and entry points
@@ -52,7 +52,7 @@ every component uses the same host-owned ImGui target.
 
 ~~~powershell
 .\app\build.ps1
-.\app\build.ps1 -CyUIRoot C:\src\CyUI -CyMCPSDKRoot C:\src\CyMCPSDK
+.\app\build.ps1 -CyUIRoot C:\src\CyUI -CyMCPSDKRoot C:\src\CyMCPSDK -CurlRoot C:\deps\curl
 .\app\setup_mcp.ps1
 ~~~
 
@@ -62,6 +62,32 @@ SDK source, checks its exact revision and clean state,
 and otherwise fetches the lock. Do not modify a sibling library.
 The Python setup installs only compute-worker dependencies. Basic scene operations,
 CLI/MCP discovery and conversations do not need the former runtime package.
+
+HTTP(S) clients now require an MSVC x64 libcurl development package. `-CurlRoot`
+forwards the optional prefix to CMake's `CURL_ROOT`; standard CMake discovery also
+works. The verified Windows build uses static libcurl 8.23.0 with Schannel and
+Windows system libraries. Keep its curl license. A different curl build may
+require additional DLLs and TLS/dependency notices in the distribution.
+
+## Local discovery
+
+Both the editor's local HTTP server and `CyGameCLI serve` supply `LocalMcpEndpoint`.
+`GET /.well-known/cymcp` returns only `protocol: mcp`, `path: /mcp`, `name: CyGameSDK`,
+the MCP server implementation version (0.7.5) and `requiresToken`. It is public even in Protected
+and Token only; it contains neither credentials, private paths nor a tool catalogue.
+`Cache-Control: no-store` avoids retaining an obsolete profile announcement.
+
+The dedicated MCP handler uses the same Registry, resources and local principal as
+before. `/mcp` follows the active MCP profile while `/v1` retains its existing SDK
+HTTP policy. Free and Local controlled are tokenless; Token only and Protected keep
+transport authentication. Operation grants remain independent of transport identity.
+Disabling local MCP stops the server and its announcement immediately. Selecting a
+new profile still takes effect on restart; discovery reports the active profile.
+
+`probe_local_mcp` verifies one known endpoint without enumerating or calling tools.
+CyMCPHub alone inventories local ports. No scanner, Hub or foreign tools are bundled
+or added to this application's Registry. The app test harness supports
+`CyGameMCPProbe --probe-local http://127.0.0.1:PORT/mcp` for the real SDK probe.
 
 ## Native CLI
 

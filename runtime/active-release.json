@@ -1,16 +1,23 @@
 {
   "version": "0.32.0",
-  "reason": "CyMCPSDK 0.7.1 local access profiles: Free default, address-only loopback HTTP and preserved explicit profiles",
+  "reason": "CyUI 1.3.0 and source-built CyMCPSDK 0.7.5 with public local MCP discovery; Free remains default",
   "baseVersion": "0.31.0",
-  "preservedBaseline": "runtime/cymcp-profile-baseline-0.31.0",
-  "preservedBaselineSource": "runtime/cymcp-profile-baseline-0.31.0/source-0.31.0.zip",
-  "preservedCandidate": "runtime/development-0.19.0",
-  "candidateStatus": "Historical executable retained; not active",
-  "verification": "data/reports/cymcp-free-validation.json",
-  "sourceCheckpoint": "runtime/milestones/active-0.32.0-source.zip",
+  "verification": "data/reports/dependency-update-130-075.json",
+  "sourceCheckpoint": "runtime/milestones/dependencies-cyui130-cymcp075-source.zip",
   "CyMCPSDK": {
-    "version": "0.7.1",
-    "revision": "34d4bcae126bc83d1a2925b5047dac36e3d09d92"
+    "version": "0.7.5",
+    "revision": "35d2d4fd85982d3d0ba278594e85fa37f325b4f2"
   },
-  "gameCodecs": "No real game codec bundled; trusted executable registry defaults to empty"
+  "gameCodecs": "No real game codec bundled; trusted executable registry defaults to empty",
+  "CyUI": {
+    "version": "1.3.0",
+    "revision": "1e9ed1f5fb6981fb54644184766c44a3cb93691e"
+  },
+  "buildDirectory": "runtime/build/dependencies-130-075",
+  "buildOutputDirectory": "runtime/qa-dependencies-130-075",
+  "cleanup": {
+    "date": "2026-11-28",
+    "report": "data/reports/build-cleanup-result.json",
+    "policy": "Keep the latest validated native build, its locked sources and required runtimes; historical backups/candidates removed at user request."
+  }
 }

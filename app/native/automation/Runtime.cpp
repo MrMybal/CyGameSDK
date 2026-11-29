@@ -185,10 +185,21 @@ Json Runtime::submit(const std::string& name,const Json& args,const CallContext&
  });
  return initial;
 }
+// The endpoint borrows the runtime/server; stop HTTP workers before destroying either.
+cymcp::LocalMcpEndpoint Runtime::localMcpEndpoint(cymcp::McpServer& server)const{
+ cymcp::LocalMcpEndpoint endpoint;
+ // McpServer reports the SDK server implementation version in discovery/initialize.
+ endpoint.name="CyGameSDK";endpoint.version=cymcp::version;
+ endpoint.requires_token=[required=access_.require_token](){return required;};
+ endpoint.handler=[&server](const Json& request,const CallContext& context){
+  auto local=context;local.principal="local";return server.handle(request,local);
+ };
+ return endpoint;
+}
 void Runtime::registerControls(){
  auto add=[&](std::string n,std::string d,Json input,bool ro,auto fn){operations->add({std::move(n),std::move(d),std::move(input),{{"type","object"}},ro,fn});};
  const Json none={{"type","object"},{"additionalProperties",false}},jobInput={{"type","object"},{"properties",{{"jobId",{{"type","string"},{"minLength",1},{"maxLength",128}}}}},{"required",{"jobId"}},{"additionalProperties",false}};
- add("automation_info","Inspect the actual SDK revision, application configuration and available modes.",none,true,[this](const Json&,const CallContext&){return Json{{"sdk","CyMCPSDK"},{"sdkVersion",cymcp::version},{"sdkRevision","34d4bcae126bc83d1a2925b5047dac36e3d09d92"},{"editorVersion",manifest_["version"]},{"operations",manifest_["operations"].size()},{"accessProfile",accessProfileId(accessProfile_)},{"requireToken",access_.require_token},{"controlOperations",access_.control_operations},{"root",cymcp::path_utf8(root_)}};});
+ add("automation_info","Inspect the actual SDK revision, application configuration and available modes.",none,true,[this](const Json&,const CallContext&){return Json{{"sdk","CyMCPSDK"},{"sdkVersion",cymcp::version},{"sdkRevision",CYGAME_CYMCP_REVISION},{"editorVersion",manifest_["version"]},{"operations",manifest_["operations"].size()},{"accessProfile",accessProfileId(accessProfile_)},{"requireToken",access_.require_token},{"controlOperations",access_.control_operations},{"root",cymcp::path_utf8(root_)}};});
  add("job_get","Recover a durable job state and outputs. Interrupted jobs are never replayed.",jobInput,true,[this](const Json& a,const CallContext& c){return job(a.at("jobId"),c);});
  Json listInput=none;listInput["properties"]={{"offset",{{"type","integer"},{"minimum",0}}},{"limit",{{"type","integer"},{"minimum",1},{"maximum",200}}},{"state",{{"type","string"}}},{"operation",{{"type","string"}}}};
  add("job_list","List owned durable jobs with filtering and pagination. Follow nextOffset; no automatic replay or retention-based deletion.",listInput,true,[this](const Json& a,const CallContext& c){return jobPage(c,a.value("offset",size_t(0)),a.value("limit",size_t(100)),a.value("state",""),a.value("operation",""));});

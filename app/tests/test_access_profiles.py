@@ -18,6 +18,19 @@ def endpoint_call(url,name,args=None,token=None):
   try:value=json.loads(data)
   except ValueError:value={}
   return e.code,value
+PROBE=CLI.with_name("CyGameMCPProbe.exe")
+def check_discovery(case,base,requires_token):
+ with urllib.request.urlopen(base+"/.well-known/cymcp",timeout=8) as response:
+  case.assertEqual(response.status,200);case.assertEqual(response.headers.get("Cache-Control"),"no-store");metadata=json.load(response)
+ case.assertEqual(metadata,{"protocol":"mcp","path":"/mcp","name":"CyGameSDK","version":"0.7.5","requiresToken":requires_token})
+ # Identity-only probe, no credentials, tool catalogue or business call.
+ completed=subprocess.run([str(PROBE),"--probe-local",base+"/mcp"],capture_output=True,timeout=6)
+ case.assertEqual(completed.returncode,0,completed.stderr);found=json.loads(completed.stdout)
+ case.assertEqual(found["status"],"authentication_required" if requires_token else "active")
+ case.assertEqual(found["name"],"CyGameSDK");case.assertEqual(found["version"],"0.7.5")
+ if requires_token:case.assertTrue(found["advertised"])
+ return found
+
 class AccessProfiles(unittest.TestCase):
  def test_01_real_http_profiles_default_migration_and_cli(self):
   evidence=[]
@@ -30,18 +43,26 @@ class AccessProfiles(unittest.TestCase):
     process=subprocess.Popen([str(EDITOR),"--root",str(root),"--panel","assistant","--exit-after","45"])
     try:
      until=time.monotonic()+15;endpoint_file=root/"data/ipc/automation.json"
-     while not endpoint_file.exists():
-      self.assertIsNone(process.poll());self.assertLess(time.monotonic(),until);time.sleep(.03)
-     endpoint=json.loads(endpoint_file.read_text(encoding="utf8"));canonical=profile or "free";url=endpoint["url"]+"/v1";token=endpoint.get("token")
+     while True:
+      self.assertIsNone(process.poll());self.assertLess(time.monotonic(),until)
+      try:endpoint=json.loads(endpoint_file.read_text(encoding="utf8"));break
+      except (FileNotFoundError,PermissionError):time.sleep(.03)
+     canonical=profile or "free";url=endpoint["url"]+"/v1";token=endpoint.get("token")
      self.assertEqual(endpoint["accessProfile"],canonical);self.assertEqual(endpoint["requireToken"],require_token)
      self.assertEqual(bool(token),require_token);self.assertTrue(endpoint["url"].startswith("http://127.0.0.1:"))
      saved=json.loads(path.read_text(encoding="utf8"));self.assertEqual(saved["access_profile"],canonical);self.assertEqual(saved["unknownMetadata"],config["unknownMetadata"]);self.assertFalse(saved["allowChanges"])
+     discovered=check_discovery(self,endpoint["url"],require_token)
      code,scene=endpoint_call(url,"scene_list")
      self.assertEqual(code,401 if require_token else 200)
      if require_token:
       self.assertEqual(endpoint_call(url,"scene_list",token="wrong-local-test-token")[0],401)
      code,info=endpoint_call(url,"automation_info",token=token)
-     self.assertEqual(code,200);self.assertEqual(info["sdkRevision"],"34d4bcae126bc83d1a2925b5047dac36e3d09d92");self.assertEqual(info["sdkVersion"],"0.7.1");self.assertEqual(info["controlOperations"],controlled)
+     self.assertEqual(code,200);self.assertEqual(info["sdkRevision"],"35d2d4fd85982d3d0ba278594e85fa37f325b4f2");self.assertEqual(info["sdkVersion"],"0.7.5");self.assertEqual(info["controlOperations"],controlled)
+     if require_token:
+      for candidate in (None,"wrong-local-test-token"):
+       request=urllib.request.Request(endpoint["mcpUrl"],data=b'{"jsonrpc":"2.0","id":1,"method":"tools/list"}',headers={"Content-Type":"application/json",**({"Authorization":"Bearer "+candidate} if candidate else {})})
+       with self.assertRaises(urllib.error.HTTPError) as denied:urllib.request.urlopen(request,timeout=8)
+       self.assertEqual(denied.exception.code,401)
      async def mcp():
       async with httpx.AsyncClient(headers={"Authorization":"Bearer "+token} if token else {},timeout=10) as http:
        async with streamable_http_client(endpoint["mcpUrl"],http_client=http) as (r,w,_):
@@ -87,11 +108,12 @@ class AccessProfiles(unittest.TestCase):
         except (urllib.error.URLError,TimeoutError):
          self.assertIsNone(server.poll());self.assertLess(time.monotonic(),until);time.sleep(.03)
        self.assertEqual(status,200)
+       check_discovery(self,f"http://127.0.0.1:{port}",False)
        self.assertEqual(endpoint_call(f"http://127.0.0.1:{port}/v1","property_set",{"entityId":"hero","propertyId":"name","value":"Standalone Free"})[0],200)
       finally:server.terminate();server.communicate(timeout=8)
-     evidence.append({"profile":canonical,"migrated":profile is None,"requireToken":require_token,"controlled":controlled,"realRead":True,"writeAllowedWithoutExtraGrant":not controlled,"validationKept":True})
+     evidence.append({"profile":canonical,"migrated":profile is None,"requireToken":require_token,"controlled":controlled,"realRead":True,"writeAllowedWithoutExtraGrant":not controlled,"validationKept":True,"publicAdvertisement":True,"probeLocalMcp":discovered})
     finally:stop_owned(process)
-  (REPORTS/"cymcp-access-profiles.json").write_text(json.dumps({"passed":True,"profiles":evidence,"standaloneServeWithoutToken":True,"nativeAndLegacyCLI":True},indent=2),encoding="utf8")
+  (REPORTS/"cymcp-access-profiles.json").write_text(json.dumps({"passed":True,"profiles":evidence,"standaloneServeWithoutToken":True,"sdkVersion":"0.7.5","sdkRevision":"35d2d4fd85982d3d0ba278594e85fa37f325b4f2","nativeAndLegacyCLI":True},indent=2),encoding="utf8")
  def test_02_explicit_profiles_aliases_invalid_config_and_disable(self):
   with tempfile.TemporaryDirectory(prefix="mcp-profile-config-",dir=REPORTS) as td:
    root=Path(td);prepare(root);folder=root/"data/settings";folder.mkdir(parents=True);path=folder/"automation.json"

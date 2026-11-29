@@ -4,12 +4,12 @@ title: Assistant, CLI and MCP
 description: Use the integrated assistant and the native automation registry.
 section: Getting started
 order: 3
-revision: 4
+revision: 5
 ---
 
 ## Using this guide {#getting-started}
 
-CyMCPSDK 0.7.1 supplies the native assistant, operation registry and MCP transports.
+CyMCPSDK 0.7.5 supplies the native assistant, operation registry and MCP transports.
 The editor keeps its actual validation, persistent documents and Undo. Discover a
 command and inspect its schema before invoking it.
 
@@ -89,6 +89,18 @@ include a token. Disabling/closing the endpoint removes this file.
 .\CyGameCLI.exe --root C:\Editors\MyGame serve --port 8766
 .\CyGameCLI.exe --root C:\Editors\MyGame --connect http://127.0.0.1:8766/v1 invoke scene_list
 ~~~
+
+
+## Local discovery {#discovery}
+
+When local MCP is enabled, the editor and CLI expose public metadata at
+http://127.0.0.1:PORT/.well-known/cymcp. It identifies CyGameSDK, the MCP server implementation version (0.7.5), the
+/mcp path and whether the active profile requires a token. It contains no token
+or tool catalogue, including in Protected. CyMCPHub can discover the server and
+show that authentication is required; port scanning belongs to the Hub.
+Disabling local MCP also removes the announcement. A pending profile change does
+not affect the active server until restart. The /v1 JSON endpoint retains its
+existing access policy.
 
 ## Context, resources and privacy {#optimizations}
 

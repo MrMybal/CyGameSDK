@@ -55,8 +55,9 @@ struct AutomationBridge::Impl{
   if(!enabled)return;
   auto handler=[this](const Json& r,const cymcp::CallContext& c){auto local=c;local.principal="local";return r.contains("jsonrpc")?mcp->handle(r,local):cymcp::dispatch_app(*runtime->operations,r,local);};
   const auto token=runtime->access().require_token?cymcp::random_token():std::string();
-  if(runtime->access().require_token)server=std::make_unique<cymcp::LocalHttpServer>(token,handler);
-  else server=std::make_unique<cymcp::LocalHttpServer>(cymcp::LocalHttpServer::UnauthenticatedLoopback{},handler);
+  auto mcpEndpoint=runtime->localMcpEndpoint(*mcp);
+  if(runtime->access().require_token)server=std::make_unique<cymcp::LocalHttpServer>(token,handler,4,cymcp::provider_message_limit,mcpEndpoint);
+  else server=std::make_unique<cymcp::LocalHttpServer>(cymcp::LocalHttpServer::UnauthenticatedLoopback{},handler,4,cymcp::provider_message_limit,mcpEndpoint);
   try{
    const auto port=server->start();const auto url="http://127.0.0.1:"+std::to_string(port);
    Json record={{"url",url},{"mcpUrl",url+"/mcp"},{"jsonUrl",url+"/v1"},{"accessProfile",automation::accessProfileId(runtime->accessProfile())},{"requireToken",runtime->access().require_token},{"pid",GetCurrentProcessId()},{"sdk",std::string("CyMCPSDK ")+cymcp::version}};

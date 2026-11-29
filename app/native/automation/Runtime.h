@@ -52,6 +52,7 @@ public:
     Json editor(const std::string&,const Json&,const CallContext& = {});
     std::shared_ptr<const cymcp::Registry> tools(bool compact=true)const;
     cymcp::McpServerOptions serverOptions()const;
+    cymcp::LocalMcpEndpoint localMcpEndpoint(cymcp::McpServer&)const;
     void poll();
     void desktop(const fs::path& run){desktop_=cymcp::path_utf8(run);}
     Json jobs(const CallContext&)const;

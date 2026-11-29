@@ -37,3 +37,28 @@ source when replacement is necessary. Preserve project, asset and settings data.
 English is the default/fallback UI language. A language explicitly saved in Options
 is retained on the next normal launch. Capture and automated test hosts use isolated
 roots and do not overwrite the user's preferences or layout.
+
+## Local build retention
+
+On 2026-11-28 the user requested removal of obsolete build trees, duplicate
+checkouts, historical packages/backups and disposable QA captures to recover disk
+space. Historical milestone documents describe earlier local artifacts; those
+artifacts need not still exist after this cleanup.
+
+The retained native build is `runtime/build/dependencies-130-075`; its verified
+output is `runtime/qa-dependencies-130-075`. The installed root executables remain
+unchanged. Required clean sources are `runtime/dependencies/cyui-1.3.0`,
+`runtime/dependencies/cymcp-0.7.5` and `runtime/dependencies/cydoc`.
+`runtime/python` and `.CyDocBuild/node_modules` remain available for workers and
+help generation. The latest source checkpoint remains in `runtime/milestones`.
+
+For an incremental rebuild from the existing configured tree:
+
+~~~powershell
+cmake --build runtime/build/dependencies-130-075 --config Release --parallel 4
+~~~
+
+Read `runtime/active-release.json` and `data/reports/build-cleanup-result.json`
+for the retained paths and cleanup record. Avoid restoring deleted historical
+copies or retaining every raw BMP capture. Never follow an app/Python junction
+when cleaning an obsolete QA folder.

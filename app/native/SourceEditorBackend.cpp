@@ -1,4 +1,5 @@
 #include "SourceEditorBackend.h"
+#include "CyUIVersion.h"
 #include <cyui/modules/CodeEditor.h>
 namespace cygame {
 struct SourceEditor::Impl {cyui::CodeEditor editor;};

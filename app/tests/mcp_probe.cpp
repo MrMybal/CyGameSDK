@@ -4,6 +4,11 @@
 namespace fs=std::filesystem;using cymcp::Json;
 int main(int argc,char** argv){
  try{
+  if(argc==3&&std::string(argv[1])=="--probe-local"){
+   auto result=cymcp::probe_local_mcp(argv[2],{},std::chrono::milliseconds(1500));
+   const auto status=result.status==cymcp::LocalMcpStatus::active?"active":result.status==cymcp::LocalMcpStatus::authentication_required?"authentication_required":"unverified";
+   std::cout<<Json{{"status",status},{"name",result.name},{"version",result.version},{"protocol",result.protocol},{"advertised",result.advertised}}.dump()<<'\n';return 0;
+  }
   if(argc!=3)throw std::runtime_error("Pass CLI executable and isolated editor root");
   cymcp::ProcessOptions options;options.executable=fs::u8path(argv[1]);options.arguments={"--root",argv[2],"--allow-write","mcp","--full"};
   cymcp::McpClient client(options);client.connect();Json initial;

@@ -25,7 +25,7 @@ int wmain(int argc,wchar_t** argv){
    else if(!chosen){command=arg;chosen=true;}else if(operation.empty())operation=arg;else params=arg;
   }
   if(command=="help"){
-   std::cout<<"CyGameSDK automation / CyMCPSDK 0.7.1\n"
+   std::cout<<"CyGameSDK automation / CyMCPSDK 0.7.5\n"
     "CyGameCLI [--root PROJECT] [--allow-write] COMMAND\n"
     "  list | list-operations             List the real operation catalogue\n"
     "  describe [NAME] | describe-operation NAME\n"
@@ -91,9 +91,10 @@ int wmain(int argc,wchar_t** argv){
     if(token.empty())if(const auto* v=std::getenv("CYGAME_MCP_TOKEN"))token=v;
     if(app.access().require_token&&token.empty())throw cymcp::Error("AuthenticationRequired","This access profile requires CYGAME_MCP_TOKEN or --token-env (32+ characters)");
     auto endpoint=[&](const Json& request,const CallContext& c){auto local=c;local.principal="local";return request.contains("jsonrpc")?mcp.handle(request,local):cymcp::dispatch_app(*app.operations,request,local);};
-    std::unique_ptr<cymcp::LocalHttpServer> server;
-    if(app.access().require_token)server=std::make_unique<cymcp::LocalHttpServer>(token,endpoint);
-    else server=std::make_unique<cymcp::LocalHttpServer>(cymcp::LocalHttpServer::UnauthenticatedLoopback{},endpoint);
+    auto mcpEndpoint=app.localMcpEndpoint(mcp);
+   std::unique_ptr<cymcp::LocalHttpServer> server;
+    if(app.access().require_token)server=std::make_unique<cymcp::LocalHttpServer>(token,endpoint,4,cymcp::provider_message_limit,mcpEndpoint);
+    else server=std::make_unique<cymcp::LocalHttpServer>(cymcp::LocalHttpServer::UnauthenticatedLoopback{},endpoint,4,cymcp::provider_message_limit,mcpEndpoint);
     port=server->start(port);std::signal(SIGINT,stop);std::signal(SIGTERM,stop);std::cerr<<"CyGameSDK listening on http://127.0.0.1:"<<port<<" (/mcp, /v1)\n";while(!stopped)std::this_thread::sleep_for(std::chrono::milliseconds(25));server->stop();
    }else throw cymcp::Error("InvalidArguments","Unknown command; use --help");
   }catch(...){finished=true;refresh.join();throw;}
